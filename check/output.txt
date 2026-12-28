@@ -1,0 +1,71 @@
+fewest edges met, by dimension and number of antipodal pairs
+d=2 pairs=2 polytopes=183 edges>=4 (cross-polytope 4)
+d=2 pairs=3 polytopes=113 edges>=6 (cross-polytope 4)
+d=2 pairs=4 polytopes=3 edges>=8 (cross-polytope 4)
+d=3 pairs=3 polytopes=1042 edges>=12 (cross-polytope 12)
+d=3 pairs=4 polytopes=3449 edges>=12 (cross-polytope 12)
+d=3 pairs=5 polytopes=3286 edges>=16 (cross-polytope 12)
+d=3 pairs=6 polytopes=1605 edges>=18 (cross-polytope 12)
+d=3 pairs=7 polytopes=156 edges>=22 (cross-polytope 12)
+d=4 pairs=4 polytopes=142 edges>=24 (cross-polytope 24)
+d=4 pairs=5 polytopes=653 edges>=28 (cross-polytope 24)
+d=4 pairs=6 polytopes=732 edges>=30 (cross-polytope 24)
+d=4 pairs=7 polytopes=584 edges>=38 (cross-polytope 24)
+d=4 pairs=8 polytopes=295 edges>=32 (cross-polytope 24)
+d=4 pairs=9 polytopes=79 edges>=52 (cross-polytope 24)
+d=4 pairs=10 polytopes=7 edges>=66 (cross-polytope 24)
+d=5 pairs=5 polytopes=41 edges>=40 (cross-polytope 40)
+d=5 pairs=6 polytopes=359 edges>=48 (cross-polytope 40)
+d=5 pairs=7 polytopes=390 edges>=54 (cross-polytope 40)
+d=5 pairs=8 polytopes=346 edges>=56 (cross-polytope 40)
+d=5 pairs=9 polytopes=275 edges>=64 (cross-polytope 40)
+d=5 pairs=10 polytopes=96 edges>=66 (cross-polytope 40)
+d=5 pairs=12 polytopes=2 edges>=72 (cross-polytope 40)
+d=6 pairs=6 polytopes=10 edges>=60 (cross-polytope 60)
+d=6 pairs=7 polytopes=174 edges>=72 (cross-polytope 60)
+d=6 pairs=8 polytopes=180 edges>=82 (cross-polytope 60)
+d=6 pairs=9 polytopes=143 edges>=88 (cross-polytope 60)
+d=6 pairs=10 polytopes=4 edges>=90 (cross-polytope 60)
+d=6 pairs=11 polytopes=2 edges>=106 (cross-polytope 60)
+d=6 pairs=12 polytopes=2 edges>=108 (cross-polytope 60)
+d=7 pairs=8 polytopes=35 edges>=98 (cross-polytope 84)
+d=7 pairs=9 polytopes=30 edges>=130 (cross-polytope 84)
+2b+t bound tight: 7672
+cost bound tight: 10570
+deletion bound tight: 891
+deletions tested: 29503
+edge minimum attained d=2 p=2: 183
+edge minimum attained d=3 p=3: 1042
+edge minimum attained d=3 p=4: 804
+edge minimum attained d=4 p=4: 142
+edge minimum attained d=5 p=5: 41
+edge minimum attained d=6 p=6: 10
+marks lemma tested s=0: 61
+marks lemma tight s=0: 9
+star condition d=3: 2894
+star condition d=4: 78
+star condition d=5: 4
+star condition d=6: 2
+star condition d=7: 2
+tangent cone lemma tested: 56476
+three diagonals of weight one: 13508
+toric inequality tight: 9854
+all inequalities hold
+second minimum: left over (d, r, slack) = [(15, 9, 3), (15, 10, 0), (17, 10, 2)] all excluded
+constants of Sections 5 and 6 hold for 2 <= k <= 200
+cube: 26 faces, largest ratios 6.667 of 12 and 2.556 of 20
+octahedron and cube: 50 faces, largest ratios 1.500 of 12 and 0.375 of 20
+cuboctahedron: 50 faces, largest ratios 5.500 of 12 and 2.188 of 20
+24-cell: 240 faces, largest ratios 5.000 of 12 and 2.125 of 20
+24-cell, unequal weights: 240 faces, largest ratios 6.714 of 12 and 1.399 of 20
+cross-polytope and a pair: 116 faces, largest ratios 1.500 of 12 and 0.375 of 20
+faces of the equality examples counted for (d, k) = (6,2), (8,2), (9,3), (11,4), (12,5)
+product of two 40-simplices: 1681 vertices, 1546520 polygons, below 1770653
+all checks passed
+last stage 2k: 74
+last stage below 2k: 100
+regular sets: 180185
+regular sets that give faces by the restricted relations: 149682
+relation spaces: 549
+replacement sets: 582
+all checks passed

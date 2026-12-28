@@ -1,0 +1,806 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Edges and low-dimensional faces of centrally symmetric polytopes},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={The least numbers of faces of a given dimension},
+ pdfkeywords={centrally symmetric polytope, face numbers, cross-polytope, minimal geodesics},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Faces of centrally symmetric polytopes}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.3ex minus -.2ex}{.7ex plus .1ex}{\normalfont\normalsize\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.05}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{22}{27}\selectfont\bfseries Edges and low-dimensional faces\\ of centrally symmetric polytopes\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Every centrally symmetric convex polytope of dimension $d\ge2$ has at least $2d(d-1)$ edges, as many as the cross-polytope, and equality holds only for the cross-polytope and, if $d=3$, for the cube, up to linear maps. This was conjectured by Ammann and L\"oh. By their work on minimal geodesics it implies that a closed Riemannian manifold with first Betti number $b\ge1$ has at least $2b^2-b$ geometrically distinct minimal geodesics. For $d\ge14$ the next possible number of edges is $2d^2$, and we describe the polytopes that attain it. For $k\ge2$ and $d\ge2^{24}k^62^k$ we prove the same for faces of dimension $k-1$: the least number is $2^k\binom dk$, attained only by the cross-polytope, and the next is $2^k\binom dk+2\binom d{k-1}$. No assumption is made on the shape of the faces. The proof for edges distributes the diagonals of the polygonal faces among the vertices outside a basis. The proof for larger $k$ samples contact points of an ellipsoid around the polytope. We also show that for fixed $k$ a $d$-polytope with $N=o(d^2)$ vertices, symmetric or not, has at least $(1-o(1))\frac Nk\binom d{k-1}$ faces of dimension $k-1$.
+\par\endgroup
+
+\section{Results}
+
+Let $P$ be a convex polytope of dimension $d$ with $P=-P$, and let $f_i(P)$ be the number of its faces of dimension $i$. The \emph{cross-polytope} is the convex hull of the standard basis of $\R^d$ and its negative. It has $2^k\binom dk$ faces of dimension $k-1$ for $1\le k\le d$.
+
+\begin{theorem}\label{t:edges}
+Every centrally symmetric $d$-polytope with $d\ge2$ has at least $2d(d-1)$ edges. Equality holds exactly for the linear images of the cross-polytope and, if $d=3$, the linear images of the cube.
+\end{theorem}
+
+By polarity $P$ also has at least $2d(d-1)$ faces of dimension $d-2$. The bound was conjectured by Ammann and L\"oh \cite[Remark~1.4(a)]{al}. They study \emph{minimal geodesics} of a Riemannian manifold, those that lift to globally distance minimizing curves on the universal covering. For a closed connected manifold $M$ with $b=\dim H_1(M;\R)$ they prove that there are at least $\min_P(\frac12f_0(P)+f_1(P))$ geometrically distinct ones, where $P$ runs over the centrally symmetric polytopes of dimension $b$ \cite[Theorem~1.3]{al}. For $b\ge4$ they deduce the bound $(b+1)^2$, and they announce $f_1(P)\ge b(b+2)$ for even $b\ge4$ and $f_1(P)\ge b(b+2)-1$ for odd $b\ge5$. Since $f_0(P)\ge2b$, Theorem~\ref{t:edges} shows that the minimum is $2b^2-b$ for $b\ge2$.
+
+\begin{corollary}\label{c:geodesics}
+A closed connected Riemannian manifold with $b=\dim H_1(M;\R)\ge1$ has at least $2b^2-b$ geometrically distinct minimal geodesics. In particular this holds with $b=n$ for every Riemannian metric on the $n$-torus.
+\end{corollary}
+
+For $b\le3$ this is the bound of \cite{al}, and $b=1$ is due to Bangert \cite{bangert}. The corollary rests on \cite[Theorem~1.3]{al}, which we have not checked.
+
+To state the next results, let $C$ be a linear image of the cross-polytope and let $x$ be a point that violates exactly one of the $2^d$ facet inequalities of $C$. We call $\conv(C\cup\{x,-x\})$ a \emph{capped cross-polytope}. If $x$ lies on none of the other facet hyperplanes, it arises from $C$ by stacking a pyramid on two opposite facets. For instance $C$ can be the standard cross-polytope and $x=(t,\dots,t)$ with $1/d<t\le1/(d-2)$.
+
+\begin{theorem}\label{t:second}
+Let $d\ge14$. A centrally symmetric $d$-polytope that is not a linear image of the cross-polytope has at least $2d^2$ edges. Equality holds exactly for the capped cross-polytopes.
+\end{theorem}
+
+Some condition on $d$ is needed. Repeated bipyramids over the three-dimensional cube have $2d^2+2d-12$ edges, which is less than $2d^2$ for $d\le5$ and equal to it for $d=6$. We do not know the second value for $7\le d\le13$.
+
+\begin{theorem}\label{t:main}
+Let $k\ge2$ and $d\ge2^{24}k^62^k$, and let $P$ be a centrally symmetric $d$-polytope. Then
+\[
+ f_{k-1}(P)\ge2^k\binom dk,
+\]
+with equality only for the linear images of the cross-polytope. For all other $P$
+\begin{equation}\label{e:next}
+ f_{k-1}(P)\ge2^k\binom dk+2\binom d{k-1},
+\end{equation}
+with equality exactly for the capped cross-polytopes.
+\end{theorem}
+
+So for every $\epsilon>0$ the theorem covers all $2\le k\le(1-\epsilon)\log_2d$ once $d$ is large. By polarity it gives the least numbers of faces of codimension $k$. Again the dimension matters: the $4$-cube has $24$ polygons and the four-dimensional cross-polytope $32$. We made no effort to optimize the constant. If there are few vertices, much larger $k$ are allowed.
+
+\begin{theorem}\label{t:sparse}
+Let $k\ge2$, $r\ge1$ and $d\ge1024kr$. Then \eqref{e:next} holds for every centrally symmetric $d$-polytope with $2(d+r)$ vertices, with equality exactly for the capped cross-polytopes.
+\end{theorem}
+
+The last result needs no symmetry. Its proof shares one lemma with the others (Lemma~\ref{l:tangent}).
+
+\begin{theorem}\label{t:general}
+Let $P$ be a $d$-polytope with $N$ vertices. Let $k\ge2$ and $a\ge1$ be integers with $a+k\le d+1$, and let $0<\theta<1$ with $kN\le a^2\theta$. Then
+\[
+ f_{k-1}(P)\ge\frac{1-\theta}{k-\theta}\binom{d-a}{k-1}N .
+\]
+In particular, for fixed $k$ and $d\to\infty$ with $N=o(d^2)$,
+\begin{equation}\label{e:general}
+ f_{k-1}(P)\ge(1-o(1))\,\frac Nk\binom d{k-1}.
+\end{equation}
+\end{theorem}
+
+The constant in \eqref{e:general} is best possible, and for $k\ge3$ the condition $N=o(d^2)$ cannot be weakened to $N=O(d^2)$. Products of two simplices show both (Section~\ref{s:general}). For $k=2$ the bound $f_1(P)\ge\frac12dN$ holds for all $N$, since every vertex has degree at least $d$.
+
+\subsection*{Earlier work}
+
+If $P$ is simplicial, Stanley \cite[Corollary~4.2]{stanley} proved $f_{k-1}(P)\ge2^k\binom dk+2r\binom d{k-1}$ for $1\le k<d$ and $2(d+r)$ vertices, which contains all the bounds above. Klee, Nevo, Novik and Zheng \cite{knnz} described the simplicial polytopes with equality for edges, and Shi and Wang \cite{shi} extended this to pseudomanifolds. The difficulty here lies in the faces that are not simplices. For them the known inequality counts the diagonals of a triangulation together with the edges, see \eqref{e:toric} below.
+
+Kalai \cite{kalai} conjectured that $P$ has at least $3^d$ nonempty faces, and also that its face vector dominates, entry by entry, that of some Hanner polytope. Sanyal, Werner and Ziegler \cite{swz} proved both for $d\le4$ and disproved the second for every $d\ge5$. The bound of Theorem~\ref{t:edges} for $d\le4$ follows from their result. Our theorems concern single entries of the face vector and leave the first conjecture open. For the opposite question, how many faces $P$ can have, see Barvinok and Novik \cite{bn}.
+
+Without symmetry, the least face numbers are known for $N\le2d$ by Xue \cite{xue}, and Pineda-Villavicencio and Wang \cite{pvw} treat $2d<N<3d$. Hinman \cite{hinman} proved $f_{k-1}(P)\ge\frac12\bigl[\binom{\lceil d/2\rceil}{k-1}+\binom{\lfloor d/2\rfloor}{k-1}\bigr]N$ for all $N$. For fixed $k\ge3$ and $N=o(d^2)$ the bound \eqref{e:general} is larger by a constant factor.
+
+We know of no earlier proof of Theorems~\ref{t:edges}--\ref{t:main} for polytopes that are not simplicial, apart from the cases mentioned.
+
+\section{Preliminaries}\label{s:pre}
+
+A centrally symmetric polytope $P$ is always placed in $\R^d$ with $P=-P$ and nonempty interior. Then $0$ is an interior point. A pair of opposite vertices is a \emph{label}, and we write
+\[
+ f_0(P)=2p=2(d+r).
+\]
+The vertices span $\R^d$, so $r\ge0$, and $r=0$ exactly for the linear images of the cross-polytope. The \emph{rank} of a nonempty face is its dimension plus one. A supporting hyperplane of a proper face misses $0$. Hence a proper face contains at most one vertex of each label, its rank is the dimension of its linear span, and linear and affine relations between its vertices are the same.
+
+A \emph{relation} between representatives $x_1,\dots,x_p$ of the labels is a vector $h\in\R^p$ with $\sum_ih_ix_i=0$. Every nonzero relation satisfies
+\begin{equation}\label{e:vertex}
+ 2|h_i|<\sum_j|h_j|\qquad(1\le i\le p).
+\end{equation}
+Otherwise $x_i$ is a combination of the other representatives with coefficients of absolute sum at most one, so it is not a vertex.
+
+\begin{lemma}\label{l:capped}
+Let $d\ge3$. A centrally symmetric $d$-polytope is a capped cross-polytope if and only if it has $d+1$ labels with representatives $x_0,\dots,x_d$ and a relation
+\begin{equation}\label{e:star}
+ \sum_{i=0}^da_ix_i=0,\qquad a_i>0,\qquad\sum_{i=0}^da_i=1,\qquad a_0+a_i\ge\tfrac12\quad(1\le i\le d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $x$ violate exactly one facet inequality of $C$. Choose the signs of the vertices $\pm x_i$ of $C$ so that this facet is $\conv\{-x_1,\dots,-x_d\}$, and write $x=-\sum_ic_ix_i$ and $\sigma=\sum_ic_i$. Then $\sigma>1$. Changing one sign gives $\sigma-2c_i\le1$, so $c_i>0$. Put $x_0=x$, $a_0=1/(1+\sigma)$ and $a_i=c_ia_0$. This is a relation as in \eqref{e:star}, because $a_0+a_i\ge\frac12$ means $\sigma-2c_i\le1$. We must check that no label is lost. A point $x_i$ that is not a vertex is a combination of the other points $\pm x_j$, $j\ne i$, and $-x_i$ with nonnegative coefficients of sum one. Since the relation is unique up to a factor, this gives $a_i\ge\frac12$. But $a_0<\frac12$ as $\sigma>1$, and for $i\ge1$
+\[
+ a_i=1-a_0-\sum_{j\ne0,i}a_j\le1-a_0-(d-1)(\tfrac12-a_0)<\tfrac12 .
+\]
+
+Conversely, let \eqref{e:star} hold for a polytope with $d+1$ labels. As $a_0>0$, the points $x_1,\dots,x_d$ form a basis and $C=\conv\{\pm x_i:i\ge1\}$ is a linear image of the cross-polytope. With $c_i=a_i/a_0$ we have $x_0=-\sum c_ix_i$. By \eqref{e:vertex} $a_0<\frac12$, so $\sigma=\sum c_i>1$, and $\sigma-2c_i\le1$ for each $i$. Changing more signs only decreases the sum. So $x_0$ violates exactly one facet inequality of $C$.
+\end{proof}
+
+The next lemma counts faces through a vertex that avoid a given subspace.
+
+\begin{lemma}\label{l:tangent}
+Let $v$ be a vertex of a $d$-polytope in $\R^d$, let $A$ be a linear subspace of dimension $a$ and let $1\le k\le d$. At least $\binom{d-a}{k-1}$ faces $F$ of rank $k$ contain $v$ and have a direction space $\Span(F-F)$ that meets $A$ only in $0$. If $v\in A$, then these faces meet $A$ only in $v$.
+\end{lemma}
+
+\begin{proof}
+We first show that for a pointed full-dimensional polyhedral cone in a real vector space $V$ and $0\le j\le\dim V$ the lines $\bigwedge^j\Span F$, where $F$ runs over the $j$-dimensional faces, span $\bigwedge^jV$. For $j=\dim V$ this is clear. For $j<\dim V$ use induction on $\dim V$. The linear forms that define the facets span $V^*$, because the cone is pointed. Choose a basis of $V^*$ among them, and let $b_1,\dots,b_{\dim V}$ be the dual basis of $V$. A wedge product of $j$ of these vectors omits some $b_i$. It lies in $\bigwedge^jW$, where $W$ is the hyperplane of the $i$th chosen facet, and by induction $\bigwedge^jW$ is spanned by lines of $j$-dimensional faces of that facet.
+
+Apply this to the tangent cone of the polytope at $v$ and $j=k-1$. Its $(k-1)$-dimensional faces have the direction spaces of the faces of rank $k$ through $v$ as their spans. The map $\bigwedge^{k-1}\R^d\to\bigwedge^{k-1}(\R^d/A)$ is onto, so at least $\binom{d-a}{k-1}$ of the lines have a nonzero image. This means that the corresponding direction spaces meet $A$ only in $0$. If $v\in A$ and $y\in F\cap A$, then $y-v$ lies in both spaces, so $y=v$.
+\end{proof}
+
+With $A=0$ the lemma says that every vertex lies in at least $\binom d{k-1}$ faces of rank $k$.
+
+\section{The least number of edges}\label{s:edges}
+
+Let $e=f_1(P)$, and let
+\[
+ D=\sum_F(q_F-3),
+\]
+where $F$ runs over the two-dimensional faces and $q_F$ is the number of vertices of $F$. For $d\ge3$, Sanyal, Werner and Ziegler \cite[Theorem~2.1]{swz} proved
+\begin{equation}\label{e:toric}
+ e+D\ge2d(p-1).
+\end{equation}
+In their notation this is $g_2^{\rm tor}(P)=e+D-2dp+\binom{d+1}2\ge\binom d2-d$. The left side of \eqref{e:toric} is the number of edges after the polygons are triangulated without new vertices. If $D\le2dr$, then $e\ge2d(d-1)$ follows at once. We show that $D<2dr$ if $r>0$ and $e\le2d(d-1)$.
+
+\subsection*{Weights on diagonals}
+
+Choose $d$ labels whose representatives form a basis of $\R^d$. The other $r$ labels and their vertices are called \emph{external}. For a two-dimensional face $F$ with $q_F\ge4$ let $m_F$ be the number of its external vertices. The vertices of $F$ have distinct labels and lie in a linear space of dimension three, so at most three of them are not external and
+\[
+ m_F\ge q_F-3\ge1 .
+\]
+At each external vertex $x$ of $F$ give the weight $1/m_F$ to each of the $q_F-3$ diagonals of $F$ that end at $x$. Let $c_x$ be the sum of all weights at $x$. The relative interior of a diagonal lies in the relative interior of its polygon. So a pair of vertices is a diagonal of at most one polygon, and then it is not an edge. Counting the weights polygon by polygon gives
+\begin{equation}\label{e:count}
+ D=\sum_{x\text{ external}}c_x,\qquad c_x=c_{-x}.
+\end{equation}
+
+\begin{lemma}\label{l:three}
+At every external vertex at most three diagonals have weight one.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be the vertex. If the weight is one, then $m_F=1$, so $q_F=4$ and the other vertices of $F$ belong to three distinct labels of the basis. Let $y$ be the vertex opposite $x$, and $z,z'$ the other two. The diagonals of $F$ cross, so $x$ is a combination of $y,z,z'$ with a negative coefficient at $y$ and positive coefficients at $z$ and $z'$. The expansion of $x$ in the basis therefore uses exactly the labels of $y,z,z'$. Once we choose which of these three labels belongs to the opposite vertex, the signs of all three vertices are determined, and with them the face.
+\end{proof}
+
+\subsection*{Short representations}
+
+Let $x$ be a vertex of degree $n=d+s$, let $x_1,\dots,x_n$ be its neighbors and put $u_i=x_i-x$. Consider
+\[
+ Q_x=\Bigl\{\lambda\in\R^n_{\ge0}:\ \sum_i\lambda_iu_i=-2x\Bigr\}.
+\]
+
+\begin{lemma}\label{l:short}
+The set $Q_x$ contains a point with all coordinates positive, and it lies in an affine space of dimension $s$ that does not contain $0$. Let $j\ge1$. The points of $Q_x$ with at most $j$ nonzero coordinates span a linear space of dimension at most $s+1$, and at most $s$ if $n>j(s+1)$. If this dimension is $h$, then at most $jh$ coordinates are nonzero at some such point.
+\end{lemma}
+
+\begin{proof}
+The vectors $u_i$ generate the tangent cone of $P$ at $x$. As $0$ is an interior point of $P$, the vector $-2x$ is in the interior of this cone. Subtract a small positive multiple of $\sum u_i$ from it, represent the result, and add the multiple again. This gives the positive point. The $u_i$ span $\R^d$, so the solutions of the linear system form an affine space of dimension $n-d=s$. It does not contain $0$ because $x\ne0$, so its linear span has dimension $s+1$. Now take a maximal linearly independent family of points with at most $j$ nonzero coordinates each. A coordinate that is nonzero at some point of this kind is nonzero at a member of the family. This gives the last claim. A family of $s+1$ points would span all of $Q_x$, including the positive point, so that $n\le j(s+1)$.
+\end{proof}
+
+Let $b_x$ be the number of labels for which both vertices are neighbors of $x$. Let $t_x$ be the number of labels $\{y,-y\}$ for which $y$ is a neighbor of $x$ and $-y$ is the other end of a diagonal at $x$.
+
+\begin{lemma}\label{l:bt}
+For every vertex $x$ of degree $d+s$
+\[
+ 2b_x+t_x\le3s+3\cdot\ind_{\{2s\ge d-3\}} .
+\]
+\end{lemma}
+
+\begin{proof}
+If $x_i=-x_j$, then $u_i+u_j=-2x$. This is a point of $Q_x$ with two nonzero coordinates, $i$ and $j$. If $-x_i$ is the other end of a diagonal of a polygon, then $-x_i-x$ is a nonnegative combination of the two edge vectors of that polygon at $x$. Adding $u_i$ gives $-2x$ and a point of $Q_x$ with at most three nonzero coordinates, one of which is $i$. The $2b_x+t_x$ indices $i$ obtained in this way are distinct. Use Lemma~\ref{l:short} with $j=3$ and note that $d+s>3(s+1)$ means $2s<d-3$.
+\end{proof}
+
+\begin{proposition}\label{p:cost}
+Let $d\ge3$. At an external vertex $x$ of degree $d+s$
+\begin{equation}\label{e:cost}
+ 2c_x\le2r+1+\min\bigl\{d-s,\ s+3\cdot\ind_{\{2s\ge d-3\}}\bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+A weight that is not one is at most $\frac12$. Reduce the weights equal to one to $\frac12$. By Lemma~\ref{l:three} this lowers $c_x$ by at most $\frac32$. Distinct diagonals at $x$ have distinct other ends. These are not $x$, $-x$ or neighbors of $x$, so there are at most $2p-2-(d+s)$ of them and
+\[
+ 2c_x\le2p-2-(d+s)+3=2r+1+d-s .
+\]
+For the second bound group the other ends by label. Leave out the label of $x$. Then $d+s-b_x$ labels contain a neighbor of $x$, and $p-1-(d+s)+b_x$ do not. A label of the second kind contributes at most one to the reduced sum, and the labels of the first kind contribute at most $\frac12t_x$. Hence
+\[
+ 2c_x\le2(p-1-d-s)+2b_x+t_x+3=2r+1-2s+2b_x+t_x ,
+\]
+and Lemma~\ref{l:bt} finishes the proof.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{t:edges}}
+
+For $d=2$ the polygon has at least four edges, and with four it is a parallelogram. If $r=0$, then $P$ is a linear image of the cross-polytope, and its edges are the $\binom{2d}2-d=2d(d-1)$ pairs of vertices that are not opposite. If $d=3$ and $r\ge1$, then $e\ge\frac32\cdot2p\ge12$. Equality forces $p=4$ and, by Euler's formula, six facets. They form three pairs of parallel facets, so $P$ is a linear image of the cube.
+
+Let $d\ge4$ and $r\ge1$, and suppose that $e\le2d(d-1)$. Write $d+s_x$ for the degree of $x$ and $\sum_{[x]}$ for a sum with one term per label. Put $a=d-r$. Then
+\begin{equation}\label{e:first}
+ \sum_{[x]}s_x=e-pd\le d(a-2),\qquad D\ge2d(p-1)-e\ge2dr .
+\end{equation}
+In particular $a\ge2$. If $2s<d-3$, the minimum in \eqref{e:cost} is at most $s$, and otherwise it is at most the mean of $d-s$ and $s+3$. So it is always at most $\frac{d+3}2$. By \eqref{e:count}, $D$ is the sum of $2c_x$ over the $r$ external labels. Therefore
+\[
+ 2dr\le r\Bigl(2r+1+\frac{d+3}2\Bigr),\qquad\text{that is}\qquad a\le\frac{d+5}4 .
+\]
+Now use the second entry of the minimum. By \eqref{e:first} at most $2d(a-2)/(d-3)$ labels have $2s_x\ge d-3$. Hence
+\[
+ D\le r(2r+1)+d(a-2)+\frac{6d(a-2)}{d-3} .
+\]
+Subtract the right side from $2dr$ and substitute $r=d-a$. The difference is
+\[
+ H(a)=d+a+a(d-2a)-\frac{6d(a-2)}{d-3} .
+\]
+For $d=4,5$ only $a=2$ is possible, and $H(2)=3d-6>0$. For $d\ge6$ the function $H$ is concave, and at the ends of the interval $2\le a\le\frac{d+5}4$ it has the positive values
+\[
+ H(2)=3d-6,\qquad H\Bigl(\frac{d+5}4\Bigr)=\frac{(d-5)(d+3)}8 .
+\]
+So $D<2dr$, which contradicts \eqref{e:first}.\hfill$\square$
+
+\section{The second value for edges}\label{s:second}
+
+We begin with $r=1$. Then the relation between representatives of the labels is unique up to a factor.
+
+\begin{lemma}\label{l:one}
+Let $p=d+1$ and $d\ge7$. Then $e\ge2d^2$, with equality exactly for the capped cross-polytopes.
+\end{lemma}
+
+\begin{proof}
+First let $d\ge4$ and suppose that all coefficients of the relation are nonzero. Choose the representatives $x_0,\dots,x_d$ so that the coefficients $a_i$ are positive with sum one. By \eqref{e:vertex} $a_i<\frac12$. The values of a linear form at $x_0,\dots,x_d$ can be any numbers $y_i$ with $\sum a_iy_i=0$. Therefore $x_i$ and $-x_j$, $i\ne j$, are joined by an edge: as $|a_i-a_j|<1-a_i-a_j$, there is a form with the values $1$ and $-1$ at $x_i$ and $x_j$ and values in $(-1,1)$ at the others. In the same way $x_i$ and $x_j$ are joined by an edge exactly if $a_i+a_j<\frac12$. Two disjoint pairs that fail this condition would have total weight at least one, but there is a fifth positive coefficient. So the failing pairs meet pairwise. They all contain a common index or form a triangle, and there are at most $d$ of them. Each of them removes two edges, so
+\[
+ e\ge4\binom{d+1}2-2d=2d^2 .
+\]
+Equality holds exactly if $d$ failing pairs have a common index. This is \eqref{e:star}, and Lemma~\ref{l:capped} applies.
+
+If the coefficient of $x_i$ is zero, the other labels span a hyperplane, and $P$ is a bipyramid with apices $\pm x_i$ over a centrally symmetric $(d-1)$-polytope with $d$ labels. The apices add $4d$ edges. Let $\mu_d$ be the least number of edges for $p=d+1$. We have $\mu_3\ge12$ and $\mu_d\ge\min(2d^2,\mu_{d-1}+4d)$ for $d\ge4$, so $\mu_4\ge28$, $\mu_5\ge48$ and $\mu_6\ge72=2\cdot6^2$. For $d\ge7$ induction gives at least $2(d-1)^2+4d=2d^2+2$ edges for a bipyramid.
+\end{proof}
+
+For more labels we delete a label and compare the numbers of edges. The \emph{vertex figure} of $P$ at $x$ is a section of the tangent cone at $x$ by a hyperplane that meets all its rays. It is a polytope of dimension $d-1$ with one vertex for each neighbor of $x$ and one edge for each two-dimensional face containing $x$.
+
+\begin{lemma}\label{l:delete}
+Let $d\ge4$ and let $x$ be a vertex of degree $n=d+s$ in $L$ two-dimensional faces that are not triangles. Suppose that the convex hull of the vertices other than $\pm x$ still has dimension $d$, and let $e'$ be the number of its edges. Then
+\[
+ e\ge e'+2\Bigl(n-L-\binom{s+1}2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K$ be the convex hull of the vertices other than $x$. Every edge of $P$ that avoids $x$ is an edge of $K$. We bound the number of new edges of $K$.
+
+Let $yz$ be a new edge, exposed in $K$ by a linear form $\ell$. Then $\ell(x)>\ell(y)$. If $\ell(x)$ were smaller, $yz$ would be an edge of $P$, and if it were equal, $\ell$ would expose a triangle $xyz$ of $P$ with the edge $yz$. A small change of $\ell$ exposes $y$ alone in $K$ and keeps the inequality at $x$. Move this form linearly to one that exposes $y$ alone in $P$. When the values at $x$ and $y$ agree, the form exposes the segment $xy$. So $y$ is a neighbor of $x$, and so is $z$.
+
+Project the new edges from $x$ to the vertex figure $B$. Since $\ell(x)>\ell(y)$, each point of a new edge is the first point of $K$ on its ray from $x$. So the projected segments have disjoint relative interiors. If the image of $yz$ is an edge of $B$, then $y$ and $z$ are the neighbors of $x$ in a two-dimensional face of $P$, which is not a triangle because $yz$ is new. There are at most $L$ such segments.
+
+The other segments join nonadjacent vertices of $B$. The polytope $B$ has $n$ vertices and dimension $d-1\ge3$. Let $D(B)$ be the sum of $q-3$ over its polygonal faces with $q$ vertices. By a theorem of Whiteley \cite{whiteley}, in the form of \cite[Theorem~2.3]{swz}, the graph obtained from $B$ by triangulating these polygons without new vertices is infinitesimally rigid. Hence
+\[
+ f_1(B)+D(B)\ge(d-1)n-\binom d2 .
+\]
+A polygon with $q$ vertices has $\frac12q(q-3)$ diagonals. At most $q-3$ of them are among our segments, as these do not cross. So at least $\frac12(q-2)(q-3)\ge q-3$ are not. Different polygons have no common diagonal. The number of segments that join nonadjacent vertices is therefore at most
+\[
+ \binom n2-f_1(B)-D(B)\le\binom n2-(d-1)n+\binom d2=\binom{s+1}2 .
+\]
+Altogether $K$ has at most $L+\binom{s+1}2$ new edges.
+
+Finally delete both $x$ and $-x$. The $2n$ edges at these vertices are lost. Let a linear form $\ell$ expose a new edge of the remaining polytope. Its maximum there is positive, so its value at $x$ or at $-x$ is smaller. Then the edge is already new after the deletion of the other of these two vertices alone. So there are at most $2(L+\binom{s+1}2)$ new edges.
+\end{proof}
+
+\begin{lemma}\label{l:marks}
+In Lemma~\ref{l:delete} let $d\ge14$ and $s\le2$. Then $L\le p-1-n+3s$.
+\end{lemma}
+
+\begin{proof}
+Mark the $n$ neighbors of $x$. In each of the $L$ polygons mark also one vertex that is neither $x$ nor a neighbor of $x$. Seen from $x$, the marked vertices lie in the relative interiors of distinct vertices and edges of the vertex figure. So they are $n+L$ distinct vertices, none of them $-x$. If $\alpha$ is the number of labels with both vertices marked, then $n+L\le p-1+\alpha$. We show that $\alpha\le3s$.
+
+For a marked vertex $y$ write $y-x$ as a positive combination of one or two of the edge vectors $u_i$, and call the set of indices the support of $y$. Different marked vertices have different supports. If $y$ and $-y$ are marked, then the two combinations add up to a point of $Q_x$, whose nonzero coordinates are the union of the two supports. It has at most four elements. Since $n>4(s+1)$, Lemma~\ref{l:short} shows that these points span a space of dimension at most $s$.
+
+One point of $Q_x$ arises from at most three labels. If it has four nonzero coordinates, the supports of $y$ and $-y$ are complementary pairs. If it has at most three, then at most $3+\binom32=6$ marked vertices have their supports among them. This proves $\alpha\le3s$ for $s\le1$, as proportional points of $Q_x$ are equal.
+
+Let $s=2$. If all the points together use at most four coordinates, then at most $4+\binom42=10$ marked vertices are involved and $\alpha\le5$. Otherwise there are at most two points. Indeed they lie on a line, the intersection of a space of dimension at most two with an affine space that misses $0$. If there were three, then the one in the middle would be nonzero in all coordinates where one of the outer two is nonzero. The outer two span the whole family, so the middle point would use more than four coordinates. Hence $\alpha\le6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:second}]
+By Lemma~\ref{l:one} it is enough to exclude polytopes with $p\ge d+2$ and $e\le2d^2$. Suppose there is one, and choose it with $p$ as small as possible for this $d$. Put $a=d-r$. By \eqref{e:toric} and \eqref{e:cost}
+\begin{equation}\label{e:two}
+ \sum_{[x]}s_x=e-pd\le da,\qquad 2d(r-1)\le D\le r\Bigl(2r+1+\Bigl\lfloor\frac{d+3}2\Bigr\rfloor\Bigr),
+\end{equation}
+so $a\ge0$. The function $2d(1-\frac1r)-2r-1-\frac{d+3}2$ is concave in $r$. At $r=2$ and at $r=\frac d2$ it is $\frac{d-13}2>0$. By \eqref{e:two} it is not positive, so $r>\frac d2$, and then
+\begin{equation}\label{e:range}
+ a\le\frac{d+5}4+\frac dr<\frac{d+13}4 .
+\end{equation}
+
+Let $x$ be a vertex of least degree $n=d+s$. If the deletion of $\pm x$ lowered the dimension, $P$ would be a bipyramid with apices $\pm x$. Then $n=2p-2$, so all vertices would have this degree and $e=p(2p-2)>2d^2$. So the remaining polytope has dimension $d$. It has $p-1$ labels, and $p-1\ge d+2$ because $r>\frac d2\ge7$. By the choice of $p$ it has more than $2d^2$ edges.
+
+Suppose that $s\le2$. Lemmas~\ref{l:delete} and~\ref{l:marks} give
+\[
+ 0>n-L-\binom{s+1}2\ge2n-p+1-3s-\binom{s+1}2=a+1-s-\binom{s+1}2 .
+\]
+This is impossible for $s=0$. For $s=1$ it gives $a=0$, but $da\ge\sum s_x\ge p$. For $s=2$ it gives $a\le3$, but $da\ge2p=4d-2a$. Hence $s\ge3$. Now $da\ge3p=6d-3a$, so $a\ge5$.
+
+The $d$ labels of the basis also have $s_x\ge3$. So the external labels satisfy $\sum s_x\le d(a-3)$, and the second entry in \eqref{e:cost} gives
+\[
+ D\le r(2r+4)+d(a-3).
+\]
+Together with $D\ge2d(r-1)$ this means $a(d-2a+4)-3d\le0$. The left side is concave in $a$. Its values at $a=5$ and $a=\frac{d+13}4$ are $2d-30$ and $\frac18(d^2-16d-65)$, both positive for $d\ge20$. By \eqref{e:range} this is a contradiction for $d\ge20$.
+
+Let $14\le d\le19$. If $2s\ge d-3$, then $d-s\le s+3$, and for even $d$ even $d-s\le s+2$. So $s+3$ in \eqref{e:cost} can be replaced by $s+2+\epsilon$ with $\epsilon=0$ for even and $\epsilon=1$ for odd $d$, and
+\[
+ 2d(r-1)\le D\le U:=r(2r+3+\epsilon)+d(a-3).
+\]
+Among the integers $5\le a<\frac{d+13}4$ only three cases satisfy this and \eqref{e:two}, namely
+\[
+\begin{array}{c|ccc}
+(d,r)&(15,9)&(15,10)&(17,10)\\\hline
+U-2d(r-1)&3&0&2
+\end{array}
+\]
+In all three $d$ is odd. We still have the choice of the basis. If at least two labels satisfy $2s_x\ge d-3$, put two of them in the basis, which is possible because distinct labels are not parallel. This lowers the bound for the sum of the external $s_x$, and so $U$, by at least $2(\frac{d-3}2-3)\ge6$. If there is at most one such label, put it in the basis. Then no external label needs the additional $3$ in \eqref{e:cost}, and $U$ goes down by $3r\ge27$. In every case $D<2d(r-1)$, a contradiction.
+\end{proof}
+
+\section{Contact points}\label{s:contact}
+
+In this section $k\ge2$ and $d\ge2^{24}k^62^k$. We prove Theorem~\ref{t:main}, using Theorem~\ref{t:sparse}, which is proved in Section~\ref{s:sparse}, for its second part. Write
+\[
+ L_0=2^k\binom dk,\qquad L=\frac{(2d)^k}{k!},\qquad M=\frac{d^{k-1}}{(k-1)!} .
+\]
+
+\subsection*{A frame and a sample}
+
+After a linear change of coordinates $P$ lies in the closed unit ball, and there are weights $w_v\ge0$ on the vertices with $w_v=w_{-v}$ and $w_v=0$ if $\|v\|<1$ such that
+\begin{equation}\label{e:frame}
+ \sum_{[v]}w_v\,vv^\top=I_d .
+\end{equation}
+This is the dual form of John's theorem \cite{john}. Here is a proof. Maximize $\det Q$ over the positive semidefinite matrices $Q$ with $v^\top Qv\le1$ for all vertices $v$. This set is compact, because the vertices span $\R^d$, and it contains a positive definite matrix. Change coordinates so that the maximum is at $Q=I_d$. If \eqref{e:frame} had no solution with nonnegative weights on the vertices of norm one, there would be a symmetric matrix $H$ with $\tr H>0$ and $v^\top Hv\le0$ for all these $v$. For small $t>0$ the matrix $I_d+tH$ would satisfy all constraints and have a larger determinant.
+
+Apply \eqref{e:frame} to a vertex $v$ with $w_v>0$ to see that $w_v\le1$. The trace gives $\sum_{[v]}w_v=d$. Put
+\[
+ \delta(v)=1-w_v,\qquad\delta(F)=\max_{v\in F}\delta(v),\qquad\Delta=\sum_{F}\delta(F),
+\]
+where the maximum is over the vertices of $F$ and the sum over all faces of rank $k$. We shall prove that
+\begin{equation}\label{e:stable}
+ f_{k-1}(P)\ge L_0+\tfrac14\Delta .
+\end{equation}
+
+Choose vertices $U_1,\dots,U_k$ independently, each equal to $v$ with probability $w_v/2d$. By \eqref{e:frame}
+\begin{equation}\label{e:moment}
+ \E\langle U_i,z\rangle^2=\|z\|^2/d\qquad(z\in\R^d).
+\end{equation}
+We say that the sample \emph{survives} if $U_1,\dots,U_k$ have distinct labels. Any $i$ labels have total weight at most $i$, so this has probability at least $\prod_{i<k}(1-\frac id)=L_0/L$.
+
+Put $\tau=1/(128k)$ and $t_i(v)=|\langle U_i,v\rangle|$. A surviving sample is \emph{good} if every vertex $v$ and every $i$ pass the following tests.
+\begin{align}
+ &\text{If }t_i(v)>\tfrac12,\text{ then }\sum_{j\ne i}t_j(v)\le\tau.\label{e:t1}\\
+ &\text{If }\max_jt_j(v)\le\tfrac12,\text{ then }\sum_jt_j(v)\le\tfrac34.\label{e:t2}\\
+ &\text{If }\langle U_i,v\rangle>\tfrac12\text{ and }v\ne U_i,\text{ then }\sum_{j\ne i}\Bigl|\Bigl\langle U_j,\frac{v-U_i}{\|v-U_i\|}\Bigr\rangle\Bigr|\le\tau.\label{e:t3}
+\end{align}
+Let $\mathcal B$ be the event that the sample survives but is not good. We first show how good samples produce faces and then bound the probability of $\mathcal B$.
+
+\subsection*{Faces from a good sample}
+
+Fix a good sample $u=(u_1,\dots,u_k)$ and let $D_i$ be the set of vertices $v$ with $\langle u_i,v\rangle>\frac12$. By \eqref{e:t1} these sets are disjoint, and $u_i\in D_i$ since $\|u_i\|=1$. Test \eqref{e:t1} at $v=u_i$ gives $|\langle u_i,u_j\rangle|\le\tau$ for $i\ne j$.
+
+\begin{lemma}\label{l:expose}
+There is a nonempty family $\mathcal L(u)$ of faces of rank $k$, each of which has a vertex in every $D_i$ and no vertex outside $D_1\cup\dots\cup D_k$. If $v\in D_i$ is a vertex of one of them, then
+\begin{equation}\label{e:close}
+ \langle u_i,v\rangle\ge1-14\tau,\qquad\|u_i-v\|\le\rho:=\sqrt{28\tau} .
+\end{equation}
+If the family consists of one face only, then the vertices of this face are exactly $u_1,\dots,u_k$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in\R^d$ with $\|z\|<5\tau$. We look for a vector $y=z+\sum_ib_iu_i$ such that the form $\langle y,\cdot\rangle$ has maximum one on each $D_i$. Consider the map of the box $[\frac12,2]^k$ given by
+\[
+ b\longmapsto\Bigl(\min_{v\in D_i}\frac{1-\langle z,v\rangle-\sum_{j\ne i}b_j\langle u_j,v\rangle}{\langle u_i,v\rangle}\Bigr)_{i=1}^k .
+\]
+By \eqref{e:t1} the numerators are between $1-7\tau$ and $1+7\tau$. The denominators are at most one, and equal to one for $v=u_i$. So each minimum is between $1-7\tau$ and $1+7\tau$, and the box is mapped into itself. In the maximum norm the map is a contraction with constant at most $2\tau$, again by \eqref{e:t1}. At its fixed point $b$ the form has maximum one on each $D_i$, and $|b_i-1|\le7\tau$.
+
+Let $v$ be a vertex outside all $D_i$. If $t_i(v)\le\frac12$ for all $i$, then by \eqref{e:t2} the form at $v$ is at most $5\tau+\frac34(1+7\tau)<1$. If $t_i(v)>\frac12$ for some $i$, then $\langle u_i,v\rangle<0$, and by \eqref{e:t1} the form is at most $5\tau+2\tau<1$. So the face exposed by $y$ has a vertex in every $D_i$ and none elsewhere. If $v\in D_i$ is one of its vertices, the quotient above is minimal at $v$ and equals $b_i$. Hence $\langle u_i,v\rangle\ge(1-7\tau)/(1+7\tau)\ge1-14\tau$, and \eqref{e:close} follows from $\|u_i\|,\|v\|\le1$.
+
+Choose a vertex $v_i\in D_i$ of the exposed face for each $i$. The matrix with entries $\langle u_i,v_j\rangle$ is strictly diagonally dominant by \eqref{e:t1}, so the $v_i$ are linearly independent and the face has rank at least $k$. A face of larger rank contains $k+1$ linearly independent vertices. The vectors $y$ with value one at these form an affine space of dimension $d-k-1$, so $z=y-\sum b_iu_i$ lies in an affine space of dimension at most $d-1$. If $z$ avoids these finitely many proper affine subspaces, the exposed face has rank exactly $k$. Let $\mathcal L(u)$ be the family of faces obtained from all such $z$.
+
+Suppose that $\mathcal L(u)$ has only one element. Let $v\in D_i$ with $v\ne u_i$, and put $q=(v-u_i)/\|v-u_i\|$. Choose $z$ at distance less than $\tau$ from $-4\tau q$ and outside the affine subspaces above. Then
+\[
+ \langle y,q\rangle=\langle z,q\rangle+b_i\langle u_i,q\rangle+\sum_{j\ne i}b_j\langle u_j,q\rangle<-3\tau+0+2\tau<0 ,
+\]
+where we used $\langle u_i,v-u_i\rangle\le0$ and \eqref{e:t3}. So the form is smaller at $v$ than at $u_i$, and $v$ is not on the face. Hence $u_i$ is the only vertex of the face in $D_i$.
+\end{proof}
+
+Give each good sample $L$ times its probability, and divide this amount equally among the faces in $\mathcal L(u)$. Let $c(F)$ be the amount that $F$ receives in total.
+
+\begin{lemma}\label{l:charge}
+Every face $F$ of rank $k$ satisfies $c(F)\le1-\frac13\delta(F)$.
+\end{lemma}
+
+\begin{proof}
+Let $c(F)>0$. Take a good sample $u$ with $F\in\mathcal L(u)$ and a vertex $v_i\in D_i$ of $F$ for each $i$. By \eqref{e:close} the distances between the $v_i$ are at least $\sqrt{2-2\tau}-2\rho$. This is more than $2\rho$, since $\tau\le\frac1{256}$. In every good sample that produces $F$, \eqref{e:close} for that sample shows that each $v_i$ is within $\rho$ of some member, and different $v_i$ belong to different members. So up to a permutation the members lie in the caps
+\[
+ \{u:\langle u,v_i\rangle\ge1-14\tau\}\qquad(1\le i\le k).
+\]
+A cap contains at most one vertex of each label. By \eqref{e:frame}, applied to $v_i$, its vertices have total weight at most $h=(1-14\tau)^{-2}$. Here $h^k\le(1-28k\tau)^{-1}<\frac43$. The number of permutations and the factor $(2d)^{-k}$ in the probabilities cancel against $L$, so the good samples that produce $F$ have together at most the amount $h^k$. If each of them produces at least one more face, then $c(F)\le\frac12h^k<\frac23$ and the lemma holds.
+
+Otherwise, by Lemma~\ref{l:expose}, $F$ is a simplex whose vertices all have positive weight. Take these vertices as the $v_i$ from now on, with a sample that produces $F$ alone, and put $w_i=w_{v_i}$. The caps around the new $v_i$ have the same properties. By \eqref{e:frame} the vertices other than $v_i$ in the $i$th cap have total weight at most $h(1-w_i)$. Only the permutations of $v_1,\dots,v_k$ can produce $F$ alone. All other samples give at most half of their amount to $F$. Hence
+\[
+ c(F)\le\frac12\Bigl(\prod_i\bigl(w_i+h(1-w_i)\bigr)+\prod_iw_i\Bigr).
+\]
+The right side is affine in each $w_i\in[0,1]$. If all $w_i$ are one, it is one. If all $w_i$ are zero or one and some are zero, it is at most $\frac12h^k<\frac23$. By interpolation it is at most
+\[
+ \prod_iw_i+\tfrac23\Bigl(1-\prod_iw_i\Bigr)=1-\tfrac13\Bigl(1-\prod_iw_i\Bigr)\le1-\tfrac13\delta(F).\qedhere
+\]
+\end{proof}
+
+\subsection*{Failed tests}
+
+A union bound over all vertices would need a bound on their number. Instead we count failures on the faces.
+
+\begin{lemma}\label{l:loss}
+$L\Pr(\mathcal B)\le\frac1{16}\Delta$.
+\end{lemma}
+
+\begin{proof}
+For $i\ne j$ put
+\[
+ T_{ij}(v)=\Bigl\langle U_j,\frac{v-U_i}{\|v-U_i\|}\Bigr\rangle^2\quad\text{if }\langle U_i,v\rangle>\tfrac12\text{ and }v\ne U_i,\qquad T_{ij}(v)=0\quad\text{otherwise.}
+\]
+If a test fails at $v$, then
+\begin{equation}\label{e:bad}
+ \sum_{i\ne j}\bigl(4t_i(v)^2t_j(v)^2+T_{ij}(v)\bigr)>\frac{\tau^2}k .
+\end{equation}
+For \eqref{e:t1} and \eqref{e:t3} this follows from the Cauchy--Schwarz inequality for the sum over the $k-1$ indices $j\ne i$. If \eqref{e:t2} fails, then the sum of all $t_j(v)$ is more than $\frac34$, and it is more than $\frac14$ without any one term. So $\sum_{i\ne j}t_i(v)t_j(v)>\frac3{16}$, and $4\sum_{i\ne j}t_i(v)^2t_j(v)^2>\frac9{64k^2}>\frac{\tau^2}k$.
+
+\emph{One vertex.} Fix $i\ne j$ and $v$. We claim that the expectation of $4t_i(v)^2t_j(v)^2+T_{ij}(v)$ on the event of survival is at most $12\delta(v)/d^2$. By \eqref{e:frame} the expectation of $\langle U_i,v\rangle^2$, restricted to the event that $U_i\ne\pm v$, is at most $\delta(v)/d$. If the sample survives, $U_i$ or $U_j$ differs from $\pm v$. By independence and \eqref{e:moment} the first term contributes at most $2\cdot4\cdot\frac{\delta(v)}d\cdot\frac1d$. If $T_{ij}(v)\ne0$, then $U_i\ne\pm v$ and $\langle U_i,v\rangle>\frac12$, which has probability at most $4\delta(v)/d$. Given $U_i$, the expectation of $T_{ij}(v)$ is at most $\frac1d$ by \eqref{e:moment}. This proves the claim.
+
+\emph{One face.} Let $F$ be a face of rank $k$ and $i\ne j$. We claim that the expectation of
+\[
+ \max_{v\in F}\bigl(4t_i(v)^2t_j(v)^2+T_{ij}(v)\bigr)
+\]
+on the event of survival is at most $20k^2\delta(F)/d^2$. Let $W$ be the linear span of $F$, which has dimension $k$. If $\delta(F)<\frac12$, all vertices of $F$ have weight more than $\frac12$, and no two are opposite. The trace of \eqref{e:frame} on $W$ is $k$, so $F$ has fewer than $2k$ vertices. The expectation is at most $24k\delta(F)/d^2\le20k^2\delta(F)/d^2$. Now let $\delta(F)\ge\frac12$, and let $\pi_V$ be the orthogonal projection onto a subspace $V$. For every vertex $v$ of $F$
+\[
+ t_i(v)\le\|\pi_WU_i\|,\qquad T_{ij}(v)\le4\|\pi_WU_i\|^2\,\|\pi_{W+\Span\{U_i\}}U_j\|^2 .
+\]
+For the second inequality note that $T_{ij}(v)\ne0$ requires $\|\pi_WU_i\|>\frac12$, and that $v-U_i$ lies in $W+\Span\{U_i\}$. The right sides do not depend on $v$. By \eqref{e:moment} the expectation of the maximum is at most
+\[
+ \frac{4k^2}{d^2}+\frac{4k(k+1)}{d^2}\le\frac{10k^2}{d^2}\le\frac{20k^2\delta(F)}{d^2} .
+\]
+
+\emph{Conclusion.} Let $\mathcal B_F$ be the event that the sample survives and some test fails at a vertex of $F$. Sum over the $k(k-1)$ pairs $(i,j)$ and use \eqref{e:bad} and Markov's inequality:
+\[
+ \Pr(\mathcal B_F)\le\frac k{\tau^2}\cdot k^2\cdot\frac{20k^2\delta(F)}{d^2}\le\frac{2^{19}k^7\delta(F)}{d^2} .
+\]
+If $\mathcal B$ occurs, some test fails at a vertex $v$. By Lemma~\ref{l:tangent} $v$ lies in at least $\binom d{k-1}$ faces of rank $k$, which is at least $\frac12M$ as $k^2\le d$, and $\mathcal B_F$ occurs for all of them. Therefore
+\[
+ L\Pr(\mathcal B)\le\frac{2L}M\sum_F\Pr(\mathcal B_F)\le\frac{2^{k+1}d}k\cdot\frac{2^{19}k^7}{d^2}\Delta=\frac{2^{20}k^62^k}d\Delta\le\frac\Delta{16}.\qedhere
+\]
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{t:main}}
+
+The good samples distribute a total amount of at least $L_0-L\Pr(\mathcal B)\ge L_0-\frac1{16}\Delta$. By Lemma~\ref{l:charge} this is at most $f_{k-1}(P)-\frac13\Delta$. As $\frac13-\frac1{16}>\frac14$, this proves \eqref{e:stable}, and with it the first bound of the theorem. If $f_{k-1}(P)=L_0$, then $\Delta=0$. Every vertex lies in a face of rank $k$, so all weights are one. Their sum over the labels is $d$, so there are $d$ labels and $P$ is a linear image of the cross-polytope.
+
+Now let $r>0$ and suppose that $f_{k-1}(P)\le L_0+2\binom d{k-1}$. We show that $d\ge1024kr$. Then Theorem~\ref{t:sparse} completes the proof. By \eqref{e:stable} $\Delta\le8M$. Let $A$ be a linear subspace of dimension $a\le\frac d{4k}$. Then
+\begin{equation}\label{e:subspace}
+ \sum_{v\in A}\delta(v)\le\frac{2\Delta}M\le16,
+\end{equation}
+where the sum is over the vertices in $A$. Indeed by Lemma~\ref{l:tangent} each of them lies in at least $\binom{d-a}{k-1}$ faces of rank $k$ that meet $A$ in no other vertex, and such a face $F$ has $\delta(F)\ge\delta(v)$. Since $a+k-2\le\frac d{2k}$,
+\[
+ \binom{d-a}{k-1}\ge\Bigl(1-\frac1{2k}\Bigr)^{k-1}M\ge\tfrac12M .
+\]
+
+Divide the $n=2p$ vertices into at most $1+8kn/d$ sets of at most $\lfloor\frac d{4k}\rfloor$ vertices and apply \eqref{e:subspace} to their spans. Since $\sum_v\delta(v)=n-2d$,
+\[
+ n-2d\le16+\frac{128kn}d .
+\]
+This gives first $n\le4d$ and then $2r=n-2d\le16+512k$, so $r\le264k$. Hence $1024kr\le2^{19}k^2\le d$.\hfill$\square$
+
+\section{Few labels beyond a basis}\label{s:sparse}
+
+We now prove Theorem~\ref{t:sparse}, which does not use Section~\ref{s:contact}. Let $k\ge2$, $r\ge1$ and $d\ge1024kr$. Choose representatives $x_1,\dots,x_p$ of the labels, $p=d+r$, and let
+\[
+ E=\Bigl\{h\in\R^p:\sum_ih_ix_i=0\Bigr\}
+\]
+be the space of relations. It has dimension $r$. For $S\subseteq[p]=\{1,\dots,p\}$ write $|h|_S=\sum_{i\in S}|h_i|$ and $\|h\|=|h|_{[p]}$. Then \eqref{e:vertex} says that $2|h_i|<\|h\|$ for all $h\ne0$ in $E$. Put
+\[
+ M_0=\binom d{k-1} .
+\]
+
+Let $S$ be a set of $k$ labels with
+\begin{equation}\label{e:simplex}
+ 2|h|_S<\|h\|\qquad\text{for all }h\in E,\ h\ne0 .
+\end{equation}
+Then for every choice of signs the $k$ vertices $\pm x_i$, $i\in S$, are the vertices of a face that is a simplex. This is the usual criterion for neighborliness, compare Donoho \cite{donoho}. Here is a proof. No nonzero relation is supported on $S$, so the $x_i$, $i\in S$, are linearly independent. We look for a linear form that is $\pm1$ at them, with the given signs, and has absolute value less than one at all other representatives. A vector $y\in\R^p$ consists of the values of a linear form exactly if it is orthogonal to $E$. Let the values $y_i=\pm1$ for $i\in S$ be given. The map that sends $(y_i)_{i\notin S}$ to the functional $h\mapsto\sum_{i\notin S}y_ih_i$ on $E$ is onto, because $E$ restricts injectively to the complement of $S$. It maps the open cube $|y_i|<1$ to an open convex set with support function $h\mapsto\|h\|-|h|_S$. By \eqref{e:simplex} the functional $h\mapsto-\sum_{i\in S}y_ih_i$ is smaller than this support function at every $h\ne0$, so it belongs to the open set.
+
+Call $S$ \emph{clean} if \eqref{e:simplex} holds. Each clean set gives $2^k$ faces of rank $k$, and different clean sets give different faces. If $r$ were zero, all $\binom dk$ sets would be clean. Our plan is as follows. We find a set $B$ of at most $r$ exceptional labels. Most $k$-subsets of the complement of $B$ are clean. If $|B|<r$, the complement has more than $d$ elements, and this gives more than enough clean sets. If $|B|=r$, we also need faces that use labels of $B$.
+
+\subsection*{Exceptional labels}
+
+For $R\subseteq[p]$ and $i\in R$ let
+\[
+ \alpha_i(R)=\sup\Bigl\{\frac{|h_i|}{|h|_R}:h\in E,\ |h|_R>0\Bigr\},
+\]
+or zero if $|h|_R=0$ for all $h\in E$. Then
+\begin{equation}\label{e:alpha}
+ \sum_{i\in R}\alpha_i(R)\le r .
+\end{equation}
+To see this, restrict $E$ to $R$, and choose a basis of the image from its closed $\ell_1$ unit ball for which the determinant is largest in absolute value. By Cramer's rule every vector in the unit ball is a combination of the basis with coefficients in $[-1,1]$. So $\alpha_i(R)$ is at most the sum of the absolute values of the $i$th coordinates of the basis vectors, and the sum over $i$ is at most the number of these vectors.
+
+Let $C_0=\{i:\alpha_i([p])>\frac16\}$. By \eqref{e:alpha} it has at most $6r$ elements. Put $R_0=[p]\setminus C_0$. For $j=1,\dots,2k$ choose $H_j\subseteq R_{j-1}$ and put $R_j=R_{j-1}\setminus H_j$ as follows. The coordinates $h\mapsto h_i$, $i\in R_{j-1}$, are linear functionals on $E$. Let $H_j$ be the index set of a basis of their span with the largest absolute determinant. By Cramer's rule every functional in $R_{j-1}$ is a combination of the basis with coefficients in $[-1,1]$. If all functionals in $R_{j-1}$ are zero, then $H_j$ is empty. Hence $|H_j|\le r$ and
+\begin{equation}\label{e:layers}
+ |h|_{H_j}\ge\max_{l\in R_m}|h_l|\qquad(1\le j\le m\le2k,\ h\in E).
+\end{equation}
+
+Let $B_j$ be the set of all $i\in[p]$ for which there is an $h\in E$ with
+\begin{equation}\label{e:witness0}
+ 2|h_i|>\|h\|-\tfrac14|h|_{R_j} .
+\end{equation}
+Then $B_1\supseteq B_2\supseteq\dots\supseteq B_{2k}$, and $B_1\subseteq C_0$, as \eqref{e:witness0} implies $|h_i|>\frac38\|h\|$. Put
+\[
+ m_0=\min(16,2k),\qquad B=B_{m_0},\qquad R=R_{m_0},\qquad C=[p]\setminus R .
+\]
+Then $|C|\le6r+16r=22r$. For $i\in B$ let $s_i\ge m_0$ be the last $j\le2k$ with $i\in B_j$, and let $g_i\in E$ satisfy \eqref{e:witness0} for this $i$ and $j=s_i$. By \eqref{e:vertex} $|g_i|_{R_{s_i}}>0$. Since $i\in C_0$, \eqref{e:witness0} can be written as
+\begin{equation}\label{e:witness}
+ |(g_i)_i|>|g_i|_{C_0\setminus\{i\}}+|g_i|_{R_0}-\tfrac14|g_i|_{R_{s_i}} .
+\end{equation}
+In particular $|(g_i)_i|>|g_i|_{B\setminus\{i\}}$. So the square matrix with the entries $(g_i)_j$, $i,j\in B$, is strictly diagonally dominant, and the $g_i$ are linearly independent on $B$. Put
+\[
+ I=[p]\setminus B,\qquad t=r-|B|\ge0,\qquad E'=\{h\in E:h_i=0\text{ for }i\in B\}.
+\]
+Then $|I|=d+t$, $\dim E'=t$, and every $h\in E$ is a sum
+\[
+ h=e+g,\qquad e\in E',\quad g=\sum_{i\in B}\lambda_ig_i .
+\]
+
+\subsection*{Regular sets}
+
+Let $S$ be a $k$-subset of $I$ and $S_0=S\cap R_0$. We call $S$ \emph{regular} if
+\begin{equation}\label{e:regular}
+ |g_i|_{R_0\setminus S_0}\ge\tfrac12|g_i|_{R_{s_i}}\qquad(i\in B).
+\end{equation}
+For $s_i=2k$ this always holds. Indeed $S_0$ misses at least $k$ of the $2k$ disjoint sets $H_j$. By \eqref{e:layers} the left side is at least $k\max_{l\in R_{2k}}|(g_i)_l|\ge|g_i|_{S_0\cap R_{2k}}$. It is also at least $|g_i|_{R_{2k}\setminus S_0}$. Add the two bounds.
+
+Let $S$ be regular and $h=e+g$ as above. We claim that
+\begin{equation}\label{e:resid}
+ |h|_{[p]\setminus S}-|h|_S\ge\tfrac12|e|_{I\setminus S}-|e|_S ,
+\end{equation}
+with strict inequality if $g\ne0$. By \eqref{e:regular} the last two terms of \eqref{e:witness} add up to at least $|g_i|_{S_0}+\frac12|g_i|_{R_0\setminus S_0}$. So
+\[
+ |(g_i)_i|-|g_i|_{B\setminus\{i\}}>|g_i|_{C_0\setminus B}+|g_i|_{S_0}+\tfrac12|g_i|_{R_0\setminus S_0}\ge|g_i|_S+\tfrac12|g_i|_{I\setminus S} .
+\]
+Multiply by $|\lambda_i|$ and sum over $i\in B$. By the triangle inequality the left sides add up to at most $|g|_B$ and the right sides to at least $|g|_S+\frac12|g|_{I\setminus S}$. Hence
+\[
+ |g|_B\ge|g|_S+\tfrac12|g|_{I\setminus S},
+\]
+strictly if $g\ne0$. As $e$ vanishes on $B$, $|h|_B=|g|_B$. So the left side of \eqref{e:resid} is
+\[
+ |g|_B+|h|_{I\setminus S}-|h|_S\ge\tfrac12|g|_{I\setminus S}+|h|_{I\setminus S}+|g|_S-|h|_S\ge\tfrac12|e|_{I\setminus S}-|e|_S .
+\]
+
+If $t=0$, then $e=0$, and \eqref{e:resid} shows that every regular set is clean. Let $t>0$, and let $\beta_i=\sup\{|e_i|/\|e\|:0\ne e\in E'\}$. As in \eqref{e:alpha} $\sum_i\beta_i\le t$, and $\beta_i\le\alpha_i([p])$. If $\sum_{i\in S}\beta_i<\frac13$, then $|e|_S<\frac13\|e\|$ for $e\ne0$, and the right side of \eqref{e:resid} is positive. For $e=0$ and $g\ne0$ the inequality is strict. So $S$ is clean. We count the regular sets that are not clean, in units of $\binom{d+t-2}{k-2}$, the number of $k$-subsets of $I$ that contain two given elements.
+
+\emph{Case 1.} All $\beta_i$ with $i\in S$ are at most $\frac16$. Put $\sigma=\sum_{i\in S}\beta_i\ge\frac13$. The sum of $\beta_i\beta_j$ over the ordered pairs of distinct $i,j\in S$ is at least $\sigma(\sigma-\frac16)\ge\frac1{18}$. If we sum it over all $S$, we get at most $t^2$ units. So there are at most $18t^2$ units of such sets.
+
+\emph{Case 2.} Some $i\in S$ has $\beta_i>\frac16$. There are at most $6t$ such $i$, all in $C_0\setminus B$. For a given $i$, at most $22r$ units of sets contain another element of $C$. Suppose that $S\setminus\{i\}\subseteq R$. Since $i\notin B$, we have $2|h_i|\le\|h\|-\frac14|h|_R$ for all $h\in E$. If $\sum_{j\in S\setminus\{i\}}\alpha_j(R)<\frac18$, then
+\begin{equation}\label{e:same}
+ 2|h|_S=2|h_i|+2|h|_{S\setminus\{i\}}<\|h\|\qquad(h\in E,\ h\ne0).
+\end{equation}
+For $|h|_R=0$ this is \eqref{e:vertex}. So a set of this kind that is not clean has $\sum_{j\in S\setminus\{i\}}\alpha_j(R)\ge\frac18$. For fixed $i$ a given $j$ lies in one unit of sets containing $i$, so by \eqref{e:alpha} there are at most $8r$ units of them.
+
+Altogether there are at most $18t^2+6t(22r+8r)\le198rt$ units. By $d\ge1024kr$
+\[
+ \binom{d+t-2}{k-2}\le\frac{k-1}{d-k+2}\Bigl(1+\frac r{d-k+2}\Bigr)^{k-2}M_0\le\frac{2k}dM_0 .
+\]
+So at most $\frac{396krt}dM_0<\frac12tM_0$ regular sets are not clean.
+
+\subsection*{Irregular sets and their replacements}
+
+Let $i\in B$ with $m=s_i<2k$. Then $m\ge16$ and $k\ge9$. We bound the number of $k$-subsets $S$ of $I$ for which \eqref{e:regular} fails at $i$. Let $u=\max_{l\in R_m}|(g_i)_l|>0$. For $l\in R_0$ put $w_l=\min(u,|(g_i)_l|)$ and $W=\sum_{l\in R_0}w_l$. By \eqref{e:layers} each of $H_1,\dots,H_m$ contributes at least $u$ to $W$, so $W\ge mu$. Also $W\ge|g_i|_{R_m}$. If \eqref{e:regular} fails, then $\sum_{l\in R_0\setminus S_0}w_l<\frac12W$, so
+\[
+ \sum_{l\in S_0}\frac{w_l}W>\frac12 .
+\]
+All numbers $w_l/W$ are at most $\frac1m$. Put $\ell=\lfloor m/4\rfloor$ and consider the sum of the products $\prod w_l/W$ over all ordered $\ell$-tuples of distinct elements of $S_0$. Choose the elements one after another. At each step the remaining elements have total at least $\frac12-\frac\ell m\ge\frac14$, so the sum is at least $4^{-\ell}$. For a uniformly random $k$-subset $S$ of $I$ a given $\ell$-tuple lies in $S$ with probability at most $(k/d)^\ell$, so the expectation of the sum is at most $(k/d)^\ell$. Hence \eqref{e:regular} fails at $i$ for at most
+\begin{equation}\label{e:irregular}
+ \Bigl(\frac{4k}d\Bigr)^\ell\binom{d+t}k\le8\Bigl(\frac{4k}d\Bigr)^{\ell-1}M_0\le\tfrac14\,2^{-m/8}M_0
+\end{equation}
+sets $S$. For the first inequality use
+\[
+ \binom{d+t}k\le\Bigl(1+\frac r{d-k+1}\Bigr)^k\binom dk\le2\cdot\frac dkM_0 .
+\]
+The second one holds because $4k/d\le2^{-8}$, $\ell-1\ge m/8$ and $8\cdot2^{-m}\le\frac14\,2^{-m/8}$ for $m\ge16$.
+
+On the other hand $i\notin B_{m+1}$, so $2|h_i|\le\|h\|-\frac14|h|_{R_{m+1}}$ for all $h\in E$. As in \eqref{e:same}, the set $\{i\}\cup T$ is clean for every $(k-1)$-subset $T$ of $R_{m+1}$ with $\sum_{j\in T}\alpha_j(R_{m+1})<\frac18$. Let $\nu=|R_{m+1}|$. We have $\nu\ge p-6r-(m+1)r>d-(m+7)r$. By \eqref{e:alpha} and Markov's inequality the proportion of the sets $T$ that do not satisfy the condition is at most $8r(k-1)/\nu<\frac12$. Moreover
+\[
+ \binom\nu{k-1}\ge\Bigl(1-\frac{(m+7)r}{d-k+2}\Bigr)^{k-1}M_0\ge\exp\Bigl(-\frac{4(m+7)kr}d\Bigr)M_0\ge2^{-m/8}M_0 ,
+\]
+where we used $1-y\ge e^{-2y}$ for $0\le y\le\frac12$, and $4(m+7)/1024\le\frac18m\ln2$ in the last step. So there are at least $\frac12\,2^{-m/8}M_0$ clean sets that contain $i$ and no other element of $B$. By \eqref{e:irregular} they outnumber the sets for which \eqref{e:regular} fails at $i$ by at least $\frac14\,2^{-m/8}M_0$. The replacement sets for different $i\in B$ are different, and none of them is a subset of $I$.
+
+\subsection*{The count}
+
+Suppose first that $t>0$. The number of clean sets is more than
+\[
+ \binom{d+t}k-\tfrac12tM_0\ge\binom dk+\tfrac12tM_0 ,
+\]
+because $\binom{d+t}k\ge\binom dk+t\binom d{k-1}$. Hence $f_{k-1}(P)>2^k\binom dk+2^{k-1}M_0$, and \eqref{e:next} is strict.
+
+Suppose next that $t=0$ and $s_i<2k$ for some $i\in B$. Then $k\ge9$, and the number of clean sets is at least $\binom dk+\frac14\,2^{-m/8}M_0$ with $m=s_i<2k$. Since $2^k\cdot\frac14\,2^{-m/8}>2^{3k/4-2}>2$, \eqref{e:next} is strict again.
+
+In the remaining case $t=0$ and $s_i=2k$ for all $i\in B$. Then $|B|=r$ and $|I|=d$. All $k$-subsets of $I$ are regular and clean, which gives $2^k\binom dk$ faces without vertices in $B$. We need faces with a vertex in $B$.
+
+If $r\ge2$, let $A$ be the span of the vertices with labels in $B$. By Lemma~\ref{l:tangent} each of these $2r$ vertices lies in at least $\binom{d-r}{k-1}$ faces of rank $k$ that contain no other vertex in $A$. These faces are all different. The surplus over $2^k\binom dk$ is at least
+\[
+ 2r\binom{d-r}{k-1}\ge2r\Bigl(1-\frac{r(k-1)}d\Bigr)M_0>2M_0 ,
+\]
+because a random $(k-1)$-subset of $[d]$ meets $r$ given elements with probability at most $r(k-1)/d$.
+
+Let $r=1$ and $B=\{0\}$, where we now number the labels $0,1,\dots,d$. By Lemma~\ref{l:tangent} each of $x_0$ and $-x_0$ lies in at least $M_0$ faces of rank $k$, and no proper face contains both. This proves \eqref{e:next} in the last case.
+
+\subsection*{Equality}
+
+By the count above equality in \eqref{e:next} requires $r=1$ and exactly $\binom d{k-1}$ faces of rank $k$ through $x_0$. So the vertex figure at $x_0$, a polytope of dimension $n=d-1$, has exactly $\binom{n+1}{j+1}$ faces of dimension $j=k-2$. Then it is a simplex. In fact every $n$-polytope has at least $\binom{n+1}{j+1}$ faces of dimension $j$ for $0\le j<n$, with equality only for simplices. For the bound take a vertex $w$ and a facet $G$ that does not contain it. There are at least $\binom nj$ faces of dimension $j$ through $w$ by Lemma~\ref{l:tangent}, and at least $\binom n{j+1}$ in $G$ by induction. (If $j=n-1$, the latter number is one.) If the polytope is not a simplex, some facet misses at least two vertices. Otherwise for each vertex there is a facet that contains all other vertices, so the vertices are affinely independent. Let $G$ miss $w$ and $w'$. Some facet contains $w'$ but not $w$. It has a face of dimension $j$ through $w'$, which was not counted.
+
+So $x_0$ has exactly $d$ neighbors. Choose the representatives such that the relation, which is unique up to a factor, has coefficients $a_i\ge0$ with sum one. By \eqref{e:vertex} $a_i<\frac12$. Consider a choice of signs on some labels, and let $a_+$ and $a_-$ be the sums of the coefficients of the labels with sign plus and minus. As in Lemma~\ref{l:one}, the chosen vertices are the vertices of a face that is a simplex if $|a_+-a_-|<1-a_+-a_-$, that is, if
+\begin{equation}\label{e:balance}
+ a_+<\tfrac12\quad\text{and}\quad a_-<\tfrac12 .
+\end{equation}
+If some other label has a positive coefficient, this condition is also necessary. So $-x_i$ is a neighbor of $x_0$ for $1\le i\le d$, and $x_i$ is another neighbor if $a_0+a_i<\frac12$. It follows that $a_0+a_i\ge\frac12$ for $1\le i\le d$. Then $a_i>0$ because $a_0<\frac12$, and $a_0>0$ because $a_1<\frac12$. By Lemma~\ref{l:capped} $P$ is a capped cross-polytope.
+
+Conversely let $P$ be a capped cross-polytope, and let \eqref{e:star} be its relation. All $d+1>k+1$ coefficients are positive, so any $k+1$ labels are linearly independent, and every face of rank $k$ is a simplex. Consider $k$ labels, and suppose first that $0$ is not one of them. They omit two other labels $i,j\ne0$, so their total weight is at most
+\[
+ 1-a_0-a_i-a_j\le1-a_0-2(\tfrac12-a_0)=a_0<\tfrac12 .
+\]
+By \eqref{e:balance} all $2^k$ choices of signs give faces. Now let $0$ be one of the labels. If another label has the same sign as $0$, then \eqref{e:balance} fails. If all others have the opposite sign, \eqref{e:balance} holds, again because they omit two labels other than $0$. This gives two faces for each choice of the other $k-1$ labels, and $f_{k-1}(P)=2^k\binom dk+2\binom d{k-1}$. Theorem~\ref{t:sparse} is proved, and with it Theorem~\ref{t:main}.\hfill$\square$
+
+The last paragraph only used $k\le d-2$. So capped cross-polytopes give equality in \eqref{e:next} whenever $2\le k\le d-2$.
+
+\section{Polytopes without symmetry}\label{s:general}
+
+In this section $P$ is any $d$-polytope with $0$ in its interior, and $N$ is the number of its vertices. We prove Theorem~\ref{t:general} by choosing for each vertex $v$ a list of $\binom{d-a}{k-1}$ faces of rank $k$ through $v$ such that no face is in too many lists. We need two elementary facts.
+
+\begin{lemma}\label{l:radial}
+Let $b_1,\dots,b_m$ be nonzero vectors that span a Euclidean space of dimension $n$. Suppose that every linear subspace of dimension $h$ contains at most $mh/n$ of them, counted with multiplicity. Then for every $\epsilon>0$ there is an invertible linear map $T$ such that the unit vectors $u_i=Tb_i/\|Tb_i\|$ satisfy
+\[
+ \sum_iu_iu_i^\top\preceq(1+\epsilon)\frac mnI .
+\]
+\end{lemma}
+
+This is a version of a known criterion for radial isotropic position, compare Barthe \cite{barthe}. We include a proof.
+
+\begin{proof}
+For $\xi\in\R^m$ let $Q(\xi)=\sum_ie^{\xi_i}b_ib_i^\top$ and $\Lambda(\xi)=\log\det Q(\xi)-\frac nm\sum_i\xi_i$. By the Cauchy--Binet formula $\det Q(\xi)=\sum_J\det(b_i)_{i\in J}^2\,e^{\sum_{i\in J}\xi_i}$, where $J$ runs over the index sets of bases. Given $\xi$, choose a basis $J$ greedily in the order of decreasing $\xi_i$. Among the first $h$ indices the greedy choice contains as many as the dimension of their span, which is at least $hn/m$ by assumption. Summation by parts gives $\sum_{i\in J}\xi_i\ge\frac nm\sum_i\xi_i$. So $\Lambda$ is bounded below. By the same formula the Hessian of $\Lambda$ is the covariance matrix of the indicator vector of a random basis. It is positive semidefinite of norm at most $n$. Hence $\Lambda(\xi-\frac1n\nabla\Lambda(\xi))\le\Lambda(\xi)-\frac1{2n}\|\nabla\Lambda(\xi)\|^2$, and there are $\xi$ for which the gradient is as small as we like. Put $T=Q(\xi)^{-1/2}$. Then $\sum_ie^{\xi_i}(Tb_i)(Tb_i)^\top=I$ and
+\[
+ e^{\xi_i}\|Tb_i\|^2=\frac{\partial\log\det Q}{\partial\xi_i}(\xi)=\frac nm+\frac{\partial\Lambda}{\partial\xi_i}(\xi)\ge\frac n{m(1+\epsilon)}
+\]
+if the gradient is small enough. Divide the terms of the first identity by these numbers.
+\end{proof}
+
+\begin{lemma}\label{l:gram}
+Let $h\le k$, and let $u_1,\dots,u_m$ be unit vectors in $\R^h$ with $\langle u_i,u_j\rangle^2\le\frac\theta k$ for $i\ne j$, where $0<\theta<1$. Then $m\le\frac hk\cdot\frac{k-\theta}{1-\theta}$.
+\end{lemma}
+
+\begin{proof}
+The Gram matrix $G$ has rank at most $h$, so $m^2=(\tr G)^2\le h\tr G^2\le h(m+m(m-1)\frac\theta k)$. This gives $m(k-h\theta)\le h(k-\theta)$, and $k-h\theta\ge k(1-\theta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:general}]
+We construct subspaces $0=W_0\subset W_1\subset\dots$ of $\R^d$. Given $W_{i-1}$, consider the vertices outside $W_{i-1}$ and their nonzero images in $\R^d/W_{i-1}$, with multiplicity. Among the nonzero subspaces of this quotient choose one with the largest density, by which we mean the number of these images that it contains, divided by its dimension. We may take it to be spanned by images. Let $W_i$ be its preimage, and let $\rho_i$ be the density. Stop when all vertices are covered. The densities do not increase, because otherwise $W_{i+1}/W_{i-1}$ would have been a denser choice than $W_i/W_{i-1}$. The vertices in $W_i\setminus W_{i-1}$ form the $i$th \emph{layer}.
+
+Let $W_*$ be the largest $W_i$ with $\rho_i>a\theta/k$, or $0$ if there is none. The layers up to $W_*$ contain more than $\frac{a\theta}k\dim W_*$ vertices if $W_*\ne0$. As $kN\le a^2\theta$, we get $\dim W_*\le a$. For each vertex $v\in W_*$ let the list of $v$ consist of $\binom{d-a}{k-1}$ faces of rank $k$ that meet $W_*$ only in $v$. They exist by Lemma~\ref{l:tangent}. Each face is in the list of at most one $v\in W_*$.
+
+Consider a later layer. By the choice of the density its images in $W_i/W_{i-1}$ satisfy the assumption of Lemma~\ref{l:radial}, with $m/n=\rho_i\le a\theta/k$. Use the lemma with $\epsilon<\frac1a$ to get unit vectors $u_v$ for the vertices $v$ of the layer. For fixed $v$
+\[
+ \sum_w\langle u_v,u_w\rangle^2\le(1+\epsilon)\frac{a\theta}k<(a+1)\frac\theta k ,
+\]
+so at most $a$ vertices $w$ of the layer, including $v$, satisfy $\langle u_v,u_w\rangle^2>\frac\theta k$. Let $A_v$ be the span of these $w$ in $\R^d$. Its dimension is at most $a$. Let the list of $v$ consist of $\binom{d-a}{k-1}$ faces of rank $k$ that meet $A_v$ only in $v$. If a face is in the lists of two vertices $v,w$ of this layer, then $w\notin A_v$ and $\langle u_v,u_w\rangle^2\le\frac\theta k$.
+
+Now fix a face $F$ of rank $k$. Its linear span $V$ has dimension $k$, since $0$ is an interior point of $P$ and $k\le d$. Put $h_i=\dim(V\cap W_i)-\dim(V\cap W_{i-1})$. The vertices of the $i$th layer on $F$ have images in $W_i/W_{i-1}$ that span a space of dimension at most $h_i\le k$. For the layers after $W_*$, Lemma~\ref{l:gram} shows that $F$ is in at most $\frac{h_i}k\cdot\frac{k-\theta}{1-\theta}$ lists of vertices of the $i$th layer. It is in at most one list of a vertex in $W_*$, and only if $\dim(V\cap W_*)\ge1$. As $\frac1k\cdot\frac{k-\theta}{1-\theta}\ge1$ and the $h_i$ add up to $k$, the face $F$ is in at most $\frac{k-\theta}{1-\theta}$ lists altogether. The $N$ lists have $\binom{d-a}{k-1}$ faces each, and the first bound follows.
+
+For fixed $k$ and $N=o(d^2)$ choose $\theta\to0$ so slowly that $N/\theta=o(d^2)$, and let $a=\lceil\sqrt{kN/\theta}\,\rceil$. Then $a=o(d)$ and $\binom{d-a}{k-1}=(1-o(1))\binom d{k-1}$.
+\end{proof}
+
+\subsection*{Products of simplices}
+
+A product of two simplices with $m$ and $n$ vertices has dimension $d=m+n-2$, $N=mn$ vertices and $\sum_{i=0}^{k-1}\binom m{i+1}\binom n{k-i}$ faces of dimension $k-1$. If $k$ is fixed and $d\to\infty$ with $m=o(d)$, the term with $i=0$ dominates, and the sum is $(1+o(1))\,m\frac{d^k}{k!}=(1+o(1))\frac Nk\binom d{k-1}$. So \eqref{e:general} is sharp for these numbers $N=m(d-m+2)$.
+
+Now let $m=n$, so that $d\sim2m$ and $N\sim\frac{d^2}4$. For fixed $k$ the product has $(1+o(1))\frac{2^{k+1}-2}{(k+1)!}m^{k+1}$ faces of dimension $k-1$, while $\frac Nk\binom d{k-1}\sim\frac{2^{k-1}}{k!}m^{k+1}$. The quotient tends to $\frac{4-2^{2-k}}{k+1}$, which is less than one for $k\ge3$. So for these $k$ the bound \eqref{e:general} is false if we only assume $N=O(d^2)$.
+
+\section{Contributions and use of AI}
+
+The mathematics in this paper was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the theorems and their proofs and wrote the first drafts. Claude Opus 5.6 merged these drafts into this paper and checked the proofs again line by line. It added the geometric description of the equality cases (Lemma~\ref{l:capped}), the direct proof of the first part of Theorem~\ref{t:main} from \eqref{e:stable}, the examples in Section~\ref{s:general} and the connection with \cite{al}, and it wrote the programs described below. A further instance of Claude Opus 5.6 read the paper as a referee. No person has checked the proofs, and the paper has not been peer reviewed. There is no formal proof in a proof assistant.
+
+The programs at \url{https://github.com/macklpgr/few-faces} use exact arithmetic. They test Theorem~\ref{t:edges}, Lemma~\ref{l:tangent}, every inequality of Section~\ref{s:edges} and Lemma~\ref{l:delete} on about fourteen thousand polytopes of dimension two to seven. They check the case $14\le d\le19$ of Theorem~\ref{t:second}, the numerical inequalities of Sections~\ref{s:contact} and~\ref{s:sparse} for $k\le200$, the bounds on expectations in the proof of Lemma~\ref{l:loss} on six polytopes, and the argument of Section~\ref{s:sparse} on spaces of relations of dimension at most two. These are tests and not part of the proofs, except that the short list of cases for $14\le d\le19$ is most easily confirmed by machine.
+
+\begingroup\small\linespread{1.0}\selectfont
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2.5pt}
+
+\bibitem{al} B.~Ammann and C.~L\"oh.
+A quadratic lower bound for the number of minimal geodesics.
+Preprint, version 3, 2026. \arx{2311.01626}.
+
+\bibitem{bangert} V.~Bangert.
+Minimal geodesics.
+\emph{Ergodic Theory and Dynamical Systems} \textbf{10} (1990), 263--286.
+
+\bibitem{barthe} F.~Barthe.
+On a reverse form of the Brascamp--Lieb inequality.
+\emph{Inventiones Mathematicae} \textbf{134} (1998), 335--361.
+
+\bibitem{bn} A.~Barvinok and I.~Novik.
+A centrally symmetric version of the cyclic polytope.
+\emph{Discrete \& Computational Geometry} \textbf{39} (2008), 76--99.
+\arx{math/0611893}.
+
+\bibitem{donoho} D.~L.~Donoho.
+\href{https://dhsign.su.domains/wp-content/uploads/2025/03/NPaSSULE-01-28-05.pdf}{Neighborly polytopes and sparse solution of underdetermined linear equations}.
+Preprint, 2004.
+
+\bibitem{hinman} J.~Hinman.
+A positive answer to B\'ar\'any's question on face numbers of polytopes.
+Preprint, 2022. \arx{2204.02568}.
+
+\bibitem{john} F.~John.
+Extremum problems with inequalities as subsidiary conditions.
+In \emph{Studies and Essays Presented to R.~Courant on His 60th Birthday},
+Interscience, New York, 1948, 187--204.
+
+\bibitem{kalai} G.~Kalai.
+The number of faces of centrally-symmetric polytopes.
+\emph{Graphs and Combinatorics} \textbf{5} (1989), 389--391.
+\dto{10.1007/BF01788696}.
+
+\bibitem{knnz} S.~Klee, E.~Nevo, I.~Novik and H.~Zheng.
+A lower bound theorem for centrally symmetric simplicial polytopes.
+\emph{Discrete \& Computational Geometry} \textbf{61} (2019), 541--561.
+\arx{1706.03447}.
+
+\bibitem{pvw} G.~Pineda-Villavicencio and J.~Wang.
+A lower bound theorem for $d$-polytopes with at most $3d-1$ vertices.
+Preprint, 2025. \arx{2512.07456}.
+
+\bibitem{swz} R.~Sanyal, A.~Werner and G.~M.~Ziegler.
+On Kalai's conjectures concerning centrally symmetric polytopes.
+\emph{Discrete \& Computational Geometry} \textbf{41} (2009), 183--198.
+\arx{0708.3661}.
+
+\bibitem{shi} W.~Shi and L.~Wang.
+Equality in the centrally symmetric lower bound theorem.
+Preprint, 2026. \arx{2612.35776}.
+
+\bibitem{stanley} R.~P.~Stanley.
+On the number of faces of centrally-symmetric simplicial polytopes.
+\emph{Graphs and Combinatorics} \textbf{3} (1987), 55--66.
+
+\bibitem{whiteley} W.~Whiteley.
+Infinitesimally rigid polyhedra. I. Statics of frameworks.
+\emph{Transactions of the American Mathematical Society} \textbf{285} (1984), 431--465.
+
+\bibitem{xue} L.~Xue.
+A proof of Gr\"unbaum's lower bound conjecture for general polytopes.
+\emph{Israel Journal of Mathematics} \textbf{245} (2021), 991--1000. \arx{2004.08429}.
+\end{thebibliography}\endgroup
+\end{document}
