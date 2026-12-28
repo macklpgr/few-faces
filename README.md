@@ -15,7 +15,7 @@ The paper also proves:
 
 For simplicial polytopes the bounds for symmetric polytopes are due to Stanley (1987). Here the faces can have any shape. The results are about single face numbers. Kalai's conjecture that the total number of faces is at least 3ᵈ stays open.
 
-- The paper: [PDF](paper/main.pdf), [source](paper/main.tex)
+- The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10284](https://hexagonmath.org/2612.10284), [interactive page](https://onlytheorems.com/paper/few-faces)
 - Tests: [edges.cpp](check/edges.cpp), [constants.py](check/constants.py), [relations.py](check/relations.py), with their [output](check/output.txt)
 
 ## Check it yourself
