@@ -1,0 +1,17 @@
+name = "fewFaces"
+version = "1.1.0"
+allowNonModules = true
+defaultTargets = ["FewFaces", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FewFaces"
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Audit"
+weakLeanArgs = ["-j1"]

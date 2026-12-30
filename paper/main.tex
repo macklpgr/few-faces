@@ -45,11 +45,11 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{22}{27}\selectfont\bfseries Edges and low-dimensional faces\\ of centrally symmetric polytopes\par}
 \vspace{8pt}
-{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+{\large Mack Grenfell\hfill{\normalsize 29 December 2026}\par}
 \endgroup\vspace{11pt}
 \noindent
 \begingroup\small\textbf{Abstract.}
-Every centrally symmetric convex polytope of dimension $d\ge2$ has at least $2d(d-1)$ edges, as many as the cross-polytope, and equality holds only for the cross-polytope and, if $d=3$, for the cube, up to linear maps. This was conjectured by Ammann and L\"oh. By their work on minimal geodesics it implies that a closed Riemannian manifold with first Betti number $b\ge1$ has at least $2b^2-b$ geometrically distinct minimal geodesics. For $d\ge14$ the next possible number of edges is $2d^2$, and we describe the polytopes that attain it. For $k\ge2$ and $d\ge2^{24}k^62^k$ we prove the same for faces of dimension $k-1$: the least number is $2^k\binom dk$, attained only by the cross-polytope, and the next is $2^k\binom dk+2\binom d{k-1}$. No assumption is made on the shape of the faces. The proof for edges distributes the diagonals of the polygonal faces among the vertices outside a basis. The proof for larger $k$ samples contact points of an ellipsoid around the polytope. We also show that for fixed $k$ a $d$-polytope with $N=o(d^2)$ vertices, symmetric or not, has at least $(1-o(1))\frac Nk\binom d{k-1}$ faces of dimension $k-1$.
+Every centrally symmetric convex polytope of dimension $d\ge2$ has at least $2d(d-1)$ edges, as many as the cross-polytope, and equality holds only for the cross-polytope and, if $d=3$, for the cube, up to linear maps. This was conjectured by Ammann and L\"oh. By their work on minimal geodesics it implies that a closed Riemannian manifold with first Betti number $b\ge1$ has at least $2b^2-b$ geometrically distinct minimal geodesics. For $d\ge14$ the next possible number of edges is $2d^2$, and we describe the polytopes that attain it. For $k\ge2$ and $d\ge2^{24}k^62^k$ we prove the same for faces of dimension $k-1$: the least number is $2^k\binom dk$, attained only by the cross-polytope, and the next is $2^k\binom dk+2\binom d{k-1}$. No assumption is made on the shape of the faces. We prove the edge minimum by projecting along a missing edge. Lean 4 checks this proof, including the equality cases. For the second minimum we distribute the diagonals of the polygonal faces among the vertices outside a basis. The proof for larger $k$ samples contact points of an ellipsoid around the polytope. We also show that for fixed $k$ a $d$-polytope with $N=o(d^2)$ vertices, symmetric or not, has at least $(1-o(1))\frac Nk\binom d{k-1}$ faces of dimension $k-1$.
 \par\endgroup
 
 \section{Results}
@@ -165,6 +165,37 @@ With $A=0$ the lemma says that every vertex lies in at least $\binom d{k-1}$ fac
 
 \section{The least number of edges}\label{s:edges}
 
+\subsection*{Projection along a missing edge}
+
+Here is a proof of Theorem~\ref{t:edges} that uses only edges of the polytope. It is the proof checked in Lean. The argument with diagonals that follows gives another proof and will also be needed for the second minimum.
+
+Write $n(x)$ for the degree of a vertex $x$. We use two elementary facts. First, if a linear form can increase from $x$, it can increase along an edge at $x$. Indeed, move a form exposing $x$ towards the given form until another vertex first ties with $x$. On the resulting face every vertex other than $x$ has larger value for the given form. Take an edge of this face at $x$. To see directly that there is one, choose a vertex $y$ of the face with second largest value for the original exposing form. Add to a form exposing $y$ a positive multiple of the original form until $x$ and $y$ tie. All the other vertices of the face are strictly below them. Adding a sufficiently large multiple of the form exposing the face keeps the other vertices of $P$ below them too. In particular the edge directions at $x$ span $\R^d$, since a form vanishing on them is constant on $P$. Thus $n(x)\ge d$.
+
+Second, let $x,y$ be distinct vertices with $x\ne-y$ and suppose $xy$ is not an edge. Let $\pi$ be the quotient by the line spanned by $x-y$, put $Q=\pi P$ and $t=\pi x=\pi y$. For $d\ge3$ we claim that
+\[
+ f_1(P)\ \ge\ f_1(Q)+2n(x)+2n(y)-2\ind_{\{x,-y\ \mathrm{adjacent}\}}-2.
+\]
+The fibre over $t$ is exactly the segment $xy$, since both endpoints are vertices. If $t$ were a vertex, its exposing form would pull back to a form exposing $xy$. Thus neither $t$ nor $-t$ is a vertex of $Q$, and at most two edges of $Q$ contain either point.
+
+Each remaining edge $ab$ of $Q$ gives an edge of $P$ disjoint from the four vertices $\pm x,\pm y$. In fact, pull back a form exposing $ab$. Its maximizing face maps onto $ab$. Start at a vertex over $a$ and use the first fact in this face with a form increasing towards $b$. The resulting edge projects to a nontrivial subsegment of $ab$, so different edges of $Q$ give different edges of $P$. Among the edges incident to the four vertices the only ones counted twice in the sum of their degrees can be $x,-y$ and $-x,y$. This proves the claim.
+
+We argue by induction on $d$. The cross-polytope has all pairs except opposite pairs as edges, giving $2d(d-1)$. In dimension two a polygon with more than four vertices has more than four edges. Suppose now that $d\ge3$, $p>d$ and $f_1(P)\le2d(d-1)$. Some nonopposite pair must fail to be an edge, since otherwise there are $2p(p-1)$ edges. For \emph{every} such missing pair the claim gives
+\[
+ f_1(P)\ge 2(d-1)(d-2)+4d-4=2d(d-1).
+\]
+Equality forces $n(x)=n(y)=d$ and $x,-y$ adjacent. In particular $x$ has a neighbor in each other label, whence $p-1\le d$. Thus $p=d+1$.
+
+Choose representatives $x_0,\ldots,x_d$ so the unique relation up to scaling has coefficients $a_i\ge0$ summing to one. By \eqref{e:vertex} each $a_i<1/2$. Values $u_i$ of a linear form at these representatives may be prescribed subject only to $\sum a_i u_i=0$. For $i\ne j$ we can take $u_i=1$, $u_j=-1$ and all the remaining values equal and strictly between $-1$ and $1$, since $|a_i-a_j|<1-a_i-a_j$. Thus $x_i,-x_j$ are adjacent. We can likewise expose $x_i,x_j$ if $a_i+a_j<1/2$.
+
+Let $B$ consist of the unordered pairs with $a_i+a_j\ge1/2$. Each accounts for at most two missing edges, and
+\[
+ \tfrac12|B|\le\sum_{\{i,j\}\in B}(a_i+a_j)
+ \le\sum_{i<j}(a_i+a_j)=d.
+\]
+To get from $2(d+1)d$ edges down to $2d(d-1)$ requires equality throughout. Every pair sum must therefore be zero or $1/2$. A zero coefficient paired with a positive one is impossible, so all pair sums equal $1/2$. Hence each $a_i=1/4$ and $d=3$. The four representatives sum to zero and any three form a basis. They map linearly to the four sign triples with product one, which have the same relation. Together with their negatives these are the vertices of a cube, which indeed has twelve edges.\hfill$\square$
+
+\subsection*{Counting diagonals}
+
 Let $e=f_1(P)$, and let
 \[
  D=\sum_F(q_F-3),
@@ -241,7 +272,7 @@ For the second bound group the other ends by label. Leave out the label of $x$. 
 and Lemma~\ref{l:bt} finishes the proof.
 \end{proof}
 
-\subsection*{Proof of Theorem~\ref{t:edges}}
+\subsection*{Second proof of Theorem~\ref{t:edges}}
 
 For $d=2$ the polygon has at least four edges, and with four it is a parallelogram. If $r=0$, then $P$ is a linear image of the cross-polytope, and its edges are the $\binom{2d}2-d=2d(d-1)$ pairs of vertices that are not opposite. If $d=3$ and $r\ge1$, then $e\ge\frac32\cdot2p\ge12$. Equality forces $p=4$ and, by Euler's formula, six facets. They form three pairs of parallel facets, so $P$ is a linear image of the cube.
 
@@ -731,9 +762,11 @@ Now let $m=n$, so that $d\sim2m$ and $N\sim\frac{d^2}4$. For fixed $k$ the produ
 
 \section{Contributions and use of AI}
 
-The mathematics in this paper was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the theorems and their proofs and wrote the first drafts. Claude Opus 5.6 merged these drafts into this paper and checked the proofs again line by line. It added the geometric description of the equality cases (Lemma~\ref{l:capped}), the direct proof of the first part of Theorem~\ref{t:main} from \eqref{e:stable}, the examples in Section~\ref{s:general} and the connection with \cite{al}, and it wrote the programs described below. A further instance of Claude Opus 5.6 read the paper as a referee. No person has checked the proofs, and the paper has not been peer reviewed. There is no formal proof in a proof assistant.
+The mathematics in this paper was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the theorems and their proofs and wrote the first drafts. Claude Opus 5.6 merged these drafts into this paper and checked the proofs again line by line. It added the geometric description of the equality cases (Lemma~\ref{l:capped}), the direct proof of the first part of Theorem~\ref{t:main} from \eqref{e:stable}, the examples in Section~\ref{s:general} and the connection with \cite{al}, and it wrote the programs described below. A further instance of Claude Opus 5.6 read the paper as a referee. For this revision, Codex agents found the projection proof in Section~\ref{s:edges}, wrote the Lean formalization and checked the argument. No person has checked the proofs, and the paper has not been peer reviewed.
 
-The programs at \url{https://github.com/macklpgr/few-faces} use exact arithmetic. They test Theorem~\ref{t:edges}, Lemma~\ref{l:tangent}, every inequality of Section~\ref{s:edges} and Lemma~\ref{l:delete} on about fourteen thousand polytopes of dimension two to seven. They check the case $14\le d\le19$ of Theorem~\ref{t:second}, the numerical inequalities of Sections~\ref{s:contact} and~\ref{s:sparse} for $k\le200$, the bounds on expectations in the proof of Lemma~\ref{l:loss} on six polytopes, and the argument of Section~\ref{s:sparse} on spaces of relations of dimension at most two. These are tests and not part of the proofs, except that the short list of cases for $14\le d\le19$ is most easily confirmed by machine.
+The Lean 4 theorem \texttt{FewFaces.ammann\_loh} proves Theorem~\ref{t:edges} in full. It counts nonempty convex extreme subsets of affine dimension one. The proof starts with an arbitrary finite convex hull, recovers its vertices and identifies the two orientations of each edge. The exposure lemmas come from the companion repository \href{https://github.com/macklpgr/symmetric-polytope-faces/blob/v1.0.0/lean/Kalai/Hull.lean}{\texttt{symmetric-polytope-faces}} (\texttt{Kalai/Hull.lean}). The formalization does not use the inequality of Sanyal, Werner and Ziegler or Whiteley's rigidity theorem. The second proof, the remaining results and the geodesic application are outside its scope.
+
+The programs at \url{https://github.com/macklpgr/few-faces} use exact arithmetic. They test Theorem~\ref{t:edges}, Lemma~\ref{l:tangent}, the inequalities in the second proof in Section~\ref{s:edges} and Lemma~\ref{l:delete} on about fourteen thousand polytopes of dimension two to seven. They check the case $14\le d\le19$ of Theorem~\ref{t:second}, the numerical inequalities of Sections~\ref{s:contact} and~\ref{s:sparse} for $k\le200$, the bounds on expectations in the proof of Lemma~\ref{l:loss} on six polytopes, and the argument of Section~\ref{s:sparse} on spaces of relations of dimension at most two. These are tests and not part of the proofs, except that the short list of cases for $14\le d\le19$ is most easily confirmed by machine.
 
 \begingroup\small\linespread{1.0}\selectfont
 \begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2.5pt}
